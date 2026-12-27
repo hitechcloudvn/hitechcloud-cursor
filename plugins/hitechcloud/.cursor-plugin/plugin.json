@@ -1,7 +1,7 @@
 {
   "name": "hitechcloud",
   "displayName": "HiTechCloud",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "HiTechCloud for Cursor: customer MCP server (OAuth 2.1), safety rules, commands and Agent Skills for services, VPS, domains, DNS, invoices, support tickets, the User API, AI Hub, CLI and SDKs.",
   "author": {
     "name": "HiTechCloud Developers",

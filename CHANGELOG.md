@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-27
+
+### Added
+
+1. Cursor plugin marketplace `hitechcloud` with the plugin `hitechcloud` (`.cursor-plugin/plugin.json`).
+2. MCP server `hitechcloud` (`https://mcp.hitechcloud.vn/mcp`, OAuth 2.1), the always-on safety rule
+   `hitechcloud-mcp-safety`, commands `hitechcloud-services`, `hitechcloud-dns`, `hitechcloud-domain-check`,
+   `hitechcloud-invoices`, `hitechcloud-ticket` and the read-only agent `hitechcloud-account-reviewer`.
+3. The nine HiTechCloud Agent Skills from hitechcloud-skills v0.1.2, vendored unchanged.
+4. Add to Cursor install links, example `.cursor/mcp.json` files (OAuth, personal token, AI Gateway model MCP)
+   and `scripts/install_mcp.py`.
+5. CI: official Cursor template validator, repository checks, Agent Skills validator, gitleaks and
+   public-content scan; release workflow.
+
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-cursor/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/hitechcloudvn/hitechcloud-cursor/releases/tag/v0.1.0

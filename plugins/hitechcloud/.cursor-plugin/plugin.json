@@ -1,0 +1,16 @@
+{
+  "name": "hitechcloud",
+  "displayName": "HiTechCloud",
+  "version": "0.1.0",
+  "description": "HiTechCloud for Cursor: customer MCP server (OAuth 2.1), safety rules, commands and Agent Skills for services, VPS, domains, DNS, invoices, support tickets, the User API, AI Hub, CLI and SDKs.",
+  "author": {
+    "name": "HiTechCloud Developers",
+    "email": "developers@hitechcloud.vn",
+    "url": "https://developers.hitechcloud.vn"
+  },
+  "homepage": "https://developers.hitechcloud.vn/ket-noi-mcp",
+  "repository": "https://github.com/hitechcloudvn/hitechcloud-cursor",
+  "license": "MIT",
+  "keywords": ["hitechcloud", "mcp", "cloud", "vps", "dns", "domains", "billing", "vietnam"],
+  "logo": "assets/logo.png"
+}

@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cursor-validate:
+    name: Official Cursor plugin validator
+    runs-on: ubuntu-latest
+    env:
+      # cursor/plugin-template scripts/validate-template.mjs, pinned by commit and SHA-256.
+      TEMPLATE_COMMIT: 46216072ac5750f782f95bb325b4d12b7c3ae9c9
+      VALIDATOR_SHA256: 826f55f546ce59500a6e3d7d32a15d90f3373cecc3b41486e75ae28b60647a4a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download validator
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/validate-template.mjs" \
+            "https://raw.githubusercontent.com/cursor/plugin-template/${TEMPLATE_COMMIT}/scripts/validate-template.mjs"
+          echo "${VALIDATOR_SHA256}  $RUNNER_TEMP/validate-template.mjs" | sha256sum -c -
+      - name: Validate marketplace and plugin
+        run: node "$RUNNER_TEMP/validate-template.mjs"
+
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manifests, frontmatter, install links and installer
+        run: python -I scripts/check_repo.py
+      - name: Ruff
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          ruff check scripts
+          ruff format --check scripts
+
+  public-content:
+    name: Secret and public-content scan
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: HiTechCloud public-content rules
+        run: python -I scripts/scan_public.py
+
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "${archive}" "${base}/${archive}"
+          curl -sSfL -o checksums.txt "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "${archive}" gitleaks
+          rm "${archive}" checksums.txt
+
+      - name: gitleaks (history and working tree)
+        run: |
+          ./gitleaks git --no-banner --redact --verbose .
+          ./gitleaks dir --no-banner --redact --verbose .
+
+  skills:
+    name: Vendored skills match hitechcloud-skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Agent Skills reference validator
+        run: python -m pip install --disable-pip-version-check skills-ref
+      - name: Compare with the pinned upstream tag
+        run: python -I scripts/sync_skills.py --check
+      - name: Validate each skill
+        run: |
+          dest=$(python -c "import json; d=json.load(open('skills.lock'))['dest']; print(d if isinstance(d,str) else d[0])")
+          for dir in "$dest"/*/; do agentskills validate "$dir"; done

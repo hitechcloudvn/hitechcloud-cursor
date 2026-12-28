@@ -7,7 +7,7 @@
 
 Official [Cursor](https://cursor.com) plugin (Cursor is now also branded **Grok Build**; the plugin format,
 `.cursor` paths and marketplace are unchanged) for [HiTechCloud](https://hitechcloud.vn). It lets the Cursor
-agent work on **your own** HiTechCloud account (services and VPS, domains, DNS, invoices, support tickets)
+agent work on **your own** HiTechCloud account (services and VPS, domains, DNS, invoices, support tickets, legal documents and the customer APIs of subscribed services (eContract, eInvoice, Helpdesk, Pay Connect, eKYC, PKI, Status Page, Email Hybrid))
 through the customer MCP server, with safety rules and the official HiTechCloud Agent Skills.
 
 [![Add HiTechCloud MCP to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hitechcloud&config=eyJ1cmwiOiJodHRwczovL21jcC5oaXRlY2hjbG91ZC52bi9tY3AifQ%3D%3D)

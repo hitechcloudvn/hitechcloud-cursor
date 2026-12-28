@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Official HiTechCloud plugins for Cursor (Grok Build): customer MCP server, rules, commands and Agent Skills.",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {

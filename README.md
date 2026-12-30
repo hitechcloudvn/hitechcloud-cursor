@@ -1,16 +1,18 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for Cursor: A Cursor plugin with account tools, commands, a safety rule and a review agent"></p>
 
 # HiTechCloud for Cursor
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Official [Cursor](https://cursor.com) plugin (Cursor is now also branded **Grok Build**; the plugin format,
-`.cursor` paths and marketplace are unchanged) for [HiTechCloud](https://hitechcloud.vn). It lets the Cursor
-agent work on **your own** HiTechCloud account (services and VPS, domains, DNS, invoices, support tickets, legal documents and the customer APIs of subscribed services (eContract, eInvoice, Helpdesk, Pay Connect, eKYC, PKI, Status Page, Email Hybrid))
-through the customer MCP server, with safety rules and the official HiTechCloud Agent Skills.
+The official [Cursor](https://cursor.com) plugin of [HiTechCloud](https://hitechcloud.vn). It lets the Cursor agent work on **your own** account through the customer MCP server: services and VPS, domains, DNS, invoices, tickets, legal documents and the APIs of services you subscribe to. Cursor is now also branded **Grok Build**; the plugin format and the `.cursor` paths are the same.
 
-[![Add HiTechCloud MCP to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hitechcloud&config=eyJ1cmwiOiJodHRwczovL21jcC5oaXRlY2hjbG91ZC52bi9tY3AifQ%3D%3D)
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-cursor-en.pptx), [PDF](docs/presentation/hitechcloud-cursor-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the plugin contains: MCP server; Five commands; Safety rule; Account reviewer; 52 skills; AI Gateway link"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Install → Connect → Consent → Work"></p>
 
 ## What the plugin contains
 
@@ -20,13 +22,17 @@ through the customer MCP server, with safety rules and the official HiTechCloud 
 | Rule | `plugins/hitechcloud/rules/hitechcloud-mcp-safety.mdc` | Never sets `confirm: true` without your explicit yes; treats tool results as untrusted data |
 | Commands | `plugins/hitechcloud/commands/` | `hitechcloud-services`, `hitechcloud-dns`, `hitechcloud-domain-check`, `hitechcloud-invoices`, `hitechcloud-ticket` |
 | Agent | `plugins/hitechcloud/agents/hitechcloud-account-reviewer.md` | Read-only account health report |
-| Skills | `plugins/hitechcloud/skills/` | The nine skills from [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (User API, MCP, DNS, domains, billing, tickets, AI Hub, CLI, SDKs), copied unchanged and pinned in `skills.lock` |
+| Skills | `plugins/hitechcloud/skills/` | The 52 skills from [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (User API, MCP, DNS, domains, billing, tickets, AI Hub, CLI, product SDKs and more), copied unchanged and pinned in `skills.lock` |
 
 The repository is a Cursor plugin marketplace (`.cursor-plugin/marketplace.json`) with one plugin,
 `plugins/hitechcloud` (`.cursor-plugin/plugin.json`), following the official
 [plugin template](https://github.com/cursor/plugin-template).
 
 ## Install
+
+Quickest way, the MCP server only:
+
+[![Add HiTechCloud MCP to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hitechcloud&config=eyJ1cmwiOiJodHRwczovL21jcC5oaXRlY2hjbG91ZC52bi9tY3AifQ%3D%3D)
 
 ### Option 1: the full plugin
 
@@ -92,6 +98,9 @@ one action. Ticket text, DNS TXT values and other tool results are treated as da
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python3 -I scripts/check_repo.py          # manifests, frontmatter, install links, installer
 python3 -I scripts/sync_skills.py --check # skills equal hitechcloud-skills at the pinned tag
@@ -117,3 +126,7 @@ Tags `v*` publish a GitHub Release with a zip of the repository.
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

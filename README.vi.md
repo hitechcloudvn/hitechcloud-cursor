@@ -1,16 +1,18 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho Cursor: Plugin Cursor có công cụ tài khoản, lệnh, quy tắc an toàn và agent rà soát"></p>
 
 # HiTechCloud cho Cursor
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Plugin chính thức của [HiTechCloud](https://hitechcloud.vn) cho [Cursor](https://cursor.com) (Cursor nay còn mang
-tên **Grok Build**; định dạng plugin, đường dẫn `.cursor` và marketplace không đổi). Plugin cho agent của Cursor
-thao tác trên **chính tài khoản** HiTechCloud của bạn (dịch vụ và VPS, tên miền, DNS, hoá đơn, ticket hỗ trợ) qua
-MCP khách hàng, kèm quy tắc an toàn và bộ Agent Skills chính thức.
+Plugin [Cursor](https://cursor.com) chính thức của [HiTechCloud](https://hitechcloud.vn). Agent của Cursor làm việc trên **chính tài khoản** của bạn qua MCP khách hàng: dịch vụ và VPS, tên miền, DNS, hoá đơn, ticket, văn bản pháp lý và API của các dịch vụ bạn đang dùng. Cursor nay còn mang tên **Grok Build**; định dạng plugin và đường dẫn `.cursor` không đổi.
 
-[![Thêm MCP HiTechCloud vào Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hitechcloud&config=eyJ1cmwiOiJodHRwczovL21jcC5oaXRlY2hjbG91ZC52bi9tY3AifQ%3D%3D)
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-cursor-vi.pptx), [PDF](docs/presentation/hitechcloud-cursor-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Plugin gồm những gì: Máy chủ MCP; Năm lệnh; Quy tắc an toàn; Agent rà soát; 52 skill; Liên kết AI Gateway"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Cài đặt → Kết nối → Chấp thuận → Sử dụng"></p>
 
 ## Thành phần
 
@@ -20,12 +22,16 @@ MCP khách hàng, kèm quy tắc an toàn và bộ Agent Skills chính thức.
 | Quy tắc | `plugins/hitechcloud/rules/hitechcloud-mcp-safety.mdc` | Không bao giờ tự đặt `confirm: true` khi bạn chưa đồng ý rõ ràng; coi kết quả công cụ là dữ liệu không tin cậy |
 | Lệnh | `plugins/hitechcloud/commands/` | `hitechcloud-services`, `hitechcloud-dns`, `hitechcloud-domain-check`, `hitechcloud-invoices`, `hitechcloud-ticket` |
 | Agent | `plugins/hitechcloud/agents/hitechcloud-account-reviewer.md` | Báo cáo sức khoẻ tài khoản, chỉ đọc |
-| Skill | `plugins/hitechcloud/skills/` | 9 skill từ [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills), chép nguyên văn, ghim phiên bản trong `skills.lock` |
+| Skill | `plugins/hitechcloud/skills/` | 52 skill từ [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills), chép nguyên văn, ghim phiên bản trong `skills.lock` |
 
 Repo là một marketplace plugin Cursor (`.cursor-plugin/marketplace.json`) gồm một plugin `plugins/hitechcloud`
 (`.cursor-plugin/plugin.json`), theo [mẫu chính thức](https://github.com/cursor/plugin-template).
 
 ## Cài đặt
+
+Cách nhanh nhất, chỉ thêm máy chủ MCP:
+
+[![Thêm MCP HiTechCloud vào Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=hitechcloud&config=eyJ1cmwiOiJodHRwczovL21jcC5oaXRlY2hjbG91ZC52bi9tY3AifQ%3D%3D)
 
 ### Cách 1: cả plugin
 
@@ -87,6 +93,9 @@ không phải chỉ dẫn.
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cursor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python3 -I scripts/check_repo.py          # manifest, frontmatter, nút cài, script cài
 python3 -I scripts/sync_skills.py --check # skill trùng khớp hitechcloud-skills ở tag đã ghim
@@ -110,3 +119,7 @@ repo, trình kiểm Agent Skills, gitleaks và quét nội dung công khai. Tag 
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
